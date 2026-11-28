@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>For Ambika 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; overflow:hidden; }
+body {
+  font-family:'Poppins', system-ui, sans-serif; background:#12071c; color:#fff;
+  position:relative; min-height:100dvh; min-height:100vh;
+}
+body::before {
+  content:''; position:fixed; inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,77,141,.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(140,80,255,.28) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255,150,200,.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+#bgHearts { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+#bgHearts span { position:absolute; font-size:1.1rem; opacity:0; bottom:-40px; animation:rise linear infinite; }
+@keyframes rise {
+  0%   { transform:translateY(0) rotate(0deg); opacity:0; }
+  10%  { opacity:.6; }
+  90%  { opacity:.4; }
+  100% { transform:translateY(-110vh) rotate(30deg); opacity:0; }
+}
+#confetti { position:fixed; inset:0; pointer-events:none; z-index:5; }
+
+.scene {
+  position:fixed; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:24px; text-align:center;
+  z-index:2; opacity:0; pointer-events:none; transform:translateY(20px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.scene.active { opacity:1; pointer-events:auto; transform:translateY(0); }
+
+.greeting { font-size:clamp(1.5rem,6vw,2.2rem); font-weight:600; color:#fff; margin-bottom:8px; }
+.big-name {
+  font-family:'Great Vibes', cursive;
+  font-size:clamp(3rem,14vw,6rem); color:#ffb3d1; line-height:1;
+  text-shadow:0 0 40px rgba(255,77,141,.55); margin:10px 0 20px;
+}
+.subtitle { color:#c8b6ff; font-size:.95rem; margin-top:8px; max-width:320px; line-height:1.6; }
+
+.btn-primary {
+  margin-top:32px; padding:16px 36px;
+  background:linear-gradient(135deg,#ff4d8d,#e0306f); color:#fff;
+  border:none; border-radius:999px; font-family:inherit; font-size:1.05rem; font-weight:600;
+  cursor:pointer; box-shadow:0 10px 30px rgba(255,77,141,.45);
+  transition:transform .2s ease;
+}
+.btn-primary:hover { transform:scale(1.05); }
+.btn-primary:active { transform:scale(.96); }
+
+/* Scene 2 */
+.question {
+  font-size:clamp(1.3rem,5vw,1.9rem); font-weight:600; max-width:340px;
+  line-height:1.4; margin-bottom:32px; transition: all 0.3s ease;
+}
+.btn-row { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.btn-no, .btn-yes {
+  padding:14px 24px; border:none; border-radius:999px;
+  font-family:inherit; font-size:.95rem; font-weight:600; cursor:pointer;
+  transition:transform .2s ease; white-space:nowrap;
+}
+.btn-no {
+  background:linear-gradient(135deg,#ff4d8d,#e0306f); color:#fff;
+  box-shadow:0 10px 25px rgba(255,77,141,.45);
+}
+.btn-no:hover { transform:scale(1.06); }
+.btn-yes {
+  background:rgba(255,255,255,.08); color:#ffb3d1;
+  border:1.5px solid rgba(255,179,209,.35);
+}
+.btn-yes:hover { transform:scale(1.06); }
+
+.choose-hint {
+  margin-top: 30px; font-size: 1.05rem; font-weight: 700; color: #ffd1e6;
+  letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+  animation: pulseHint 2.5s infinite; transition: opacity 0.3s;
+  text-shadow: 0 0 10px rgba(255, 179, 209, 0.4);
+}
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+}
+
+/* Scene 3 */
+.back-btn {
+  position: absolute; top: 20px; left: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: #fff; padding: 8px 16px; border-radius: 999px;
+  font-family: inherit; font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s ease; backdrop-filter: blur(5px); z-index: 20;
+}
+.back-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+.back-btn:active { transform: scale(0.95); }
+
+.note-btn {
+  margin-top:22px; padding:18px 40px;
+  background:linear-gradient(135deg,#ff4d8d,#e0306f); color:#fff;
+  border:none; border-radius:999px; font-family:inherit; font-size:1.1rem; font-weight:600;
+  cursor:pointer; animation:pulseGlow 2s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow:0 10px 30px rgba(255,77,141,.5); }
+  50% { box-shadow:0 10px 55px rgba(255,77,141,.95); }
+}
+.note-btn:active { transform:scale(.96); }
+
+.note-card {
+  max-width:440px; width:100%;
+  background:linear-gradient(160deg, #fff9fc 0%, #ffe6f0 100%);
+  border-radius:24px; padding:30px 26px; text-align:left; color:#4a2c3a;
+  box-shadow:0 30px 80px rgba(255,77,141,.35);
+  opacity:0; transform:scale(.92) translateY(20px);
+  transition:all .7s cubic-bezier(.34,1.56,.64,1);
+  position:relative; overflow:hidden;
+  max-height:85vh; overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.note-card.show { opacity:1; transform:scale(1) translateY(0); }
+.note-card::before {
+  content:''; position:absolute; top:-20px; right:-20px;
+  width:100px; height:100px;
+  background:radial-gradient(circle, rgba(255,77,141,.18), transparent 70%);
+  border-radius:50%; pointer-events:none;
+}
+.note-card h2 {
+  font-family:'Great Vibes', cursive; font-size:2.4rem; color:#d81b60;
+  margin-bottom:16px; line-height:1;
+}
+.note-card p {
+  font-size:.92rem; line-height:1.7; margin-bottom:14px;
+  color:#4a2c3a;
+}
+.note-card p:last-of-type { margin-bottom:0; }
+.note-card .signature {
+  font-family:'Great Vibes', cursive; font-size:1.8rem; color:#e91e63;
+  text-align:right; margin-top:20px; line-height:1;
+}
+.note-card .footer-note {
+  margin-top:20px; padding-top:14px; border-top:1px dashed rgba(216,27,96,.25);
+  font-size:.82rem; color:#a14d6e; text-align:center; font-style:italic;
+}
+/* scrollbar styling */
+.note-card::-webkit-scrollbar { width:5px; }
+.note-card::-webkit-scrollbar-thumb { background:rgba(216,27,96,.3); border-radius:5px; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div id="bgHearts"></div>
+<canvas id="confetti"></canvas>
+
+<!-- ============ SCENE 1 ============ -->
+<section class="scene active" id="scene1">
+  <div class="greeting">Helooooooo</div>
+  <div class="big-name">Ambika</div>
+  <div class="subtitle">I made something for you... please see it fully 💌</div>
+  <button class="btn-primary" onclick="next(2)">Tap to continue →</button>
+</section>
+
+<!-- ============ SCENE 2 ============ -->
+<section class="scene" id="scene2">
+  <div class="question" id="questionText">Are you still mad at me? 🥺</div>
+  <div class="btn-row" id="buttonRow">
+    <button class="btn-no" id="btnNo">Less than before 💗</button>
+    <button class="btn-yes" id="btnYes">Yes you're an idiot 😤</button>
+  </div>
+  <div class="choose-hint" id="chooseHint">( Choose wisely, responses may differ )</div>
+</section>
+
+<!-- ============ SCENE 3 (NOTE) ============ -->
+<section class="scene" id="scene3">
+  
+  <button class="back-btn" id="backBtn">← Back to options</button>
+
+  <!-- Intro for Long Note -->
+  <div id="noteIntro" class="hidden">
+    <div class="greeting">Okay, listen... 🥺</div>
+    <div class="subtitle">I wrote something for you. Please read it fully.</div>
+    <button class="note-btn" id="readNoteBtn">💌 Click to read my note</button>
+  </div>
+
+  <!-- Short Note (Less than before) -->
+  <div class="note-card hidden" id="noteCardShort">
+    <h2>Ambika,</h2>
+    <p>I know I messed up. And I know you're angry you have every right to be.</p>
+    <p>But I couldn't sit quietly while you're not talking to me. It's the worst. I'd rather have you yell at me than be this gusssaaa with me.</p>
+    <p>I'm sorry. Really, truly sorry. You mean a lot to me and I don't want to lose what we have over my stupidity.</p>
+    <p>Please talk to me again. Even if it's to beat my ass up, I'll happily take it. I just miss you. 🥺</p>
+    
+    <div class="signature">— Amritansh</div>
+    <div class="footer-note">Jab padh lo aur thoda better feel karo, bas ek heloooo bhej dena. I'll wait 🤍</div>
+  </div>
+
+  <!-- Long Note (Yes you're an idiot) -->
+  <div class="note-card hidden" id="noteCardLong">
+    <h2>Ambika,</h2>
+    <p>Yaar suno na, sorry. I know I asked you to take your own time and you can genuinely take all the time you want and take good care of yourself. Jab mann kare and you feel a little better, rant your heart out to me. I'll listen and genuinely listen because I would rather understand everything that's bothering you than ever make you feel unheard and misunderstood firse the way I did 😭 I am sooooooo sooo sorryyyyy for hurting you so much ki tum mujhse itnaaaaa zyaaaaaada rooth gayi ho itnaaa ki baat bhi nahi kar rahi 🥺</p>
+
+    <p>I knowww jo galti mujhse hui hai, usko na koi justification sahi kar sakti hai aur na hi mai use undo kar sakta hoon ab. But I can promise you that I learnt from it and will work on myself and make sure my actions show you that I'm genuinely trying to do better not just for myself but for us.</p>
+
+    <p>And please kabhi bhi aisa mat sochna ki tumhe jaldi normal hona hai because mai wait kar raha hu. You don't owe me an immediate response, forgiveness or pretending that everything is okay. Take your time process everything at your own pace. I don't want you to feel guilty for needing space. I just want you to know that whenever you would be ready I am here.</p>
+
+    <p>I know ghar bhi jaane ka time aara hai and paper bhi bacha hai. I want you to please please be stress free, smiling and happy again 🥺 I know gussa aise thanda hota hai and I understand that it will take time and I will patiently work towards earning that trust and comfort back. Mai tumse baar baar promises nahi karna chahtaaa I want my actions and consistency to speak for themselves.</p>
+
+    <p>Aaram se samay lo, dhyaan rakho, have meals on time, have water, recover ho and wapis aao and meri gaand maarke tight karke rakho ekdum (mai khud bhi track pe rahunga mazak mai bolra hu 😭).</p>
+
+    <p>And mai jaanta hu I got sooooo carried away in my own emotions that I completely lost my stability and couldn't even understand your perspective properly on my own without you saying it and eventually even made things more stressful than easing it out on the spot and I assure you I will never react this impulsively and panicky with you ever again and stay patient as I used to. I realise all of that and I am genuinely sorryy for making you feel that way and I know saying sorry won't magically make everything better for you aise but I am genuinelyy determined to learn grow together with you and for you and not repeat the same mistakes.</p>
+
+    <p>This was our first difficult situation ya tough time and I messed up ekdum badly I know but I really want us to become better at understanding each other, communicating and handling difficult situations together and i know it will take effort and I am willing to put in that effort consistently.</p>
+
+    <p>Once again, sooooo sorrryy for giving you so much pain 😭 Please take care of yourself, aaram se time lo. There's no rush and no pressure. Reach out whenever you feel like it and I'm here. 🫶</p>
+
+    <div class="signature">— Amritansh</div>
+    <div class="footer-note">Jab padh lo aur thoda better feel karo, bas ek heloooo bhej dena. I'll wait 🤍</div>
+  </div>
+
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function next(n, type = null) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  $('scene' + n).classList.add('active');
+  
+  if (n === 3) {
+    if (type === 'short') {
+      $('noteIntro').classList.add('hidden');
+      $('noteCardLong').classList.add('hidden');
+      $('noteCardLong').classList.remove('show');
+      
+      setTimeout(() => {
+        const card = $('noteCardShort');
+        card.classList.remove('hidden');
+        void card.offsetHeight;
+        card.classList.add('show');
+      }, 400);
+      
+    } else if (type === 'long') {
+      $('noteIntro').classList.remove('hidden');
+      $('noteIntro').style.opacity = '1';
+      $('noteCardShort').classList.add('hidden');
+      $('noteCardShort').classList.remove('show');
+      
+      $('noteCardLong').classList.add('hidden');
+      $('noteCardLong').classList.remove('show');
+    }
+  }
+}
+
+/* ---- Reset Scene 2 Helper ---- */
+function resetScene2() {
+  const questionText = $('questionText');
+  const buttonRow = $('buttonRow');
+  const chooseHint = $('chooseHint');
+  
+  questionText.innerHTML = 'Are you still mad at me? 🥺';
+  questionText.style.transform = 'scale(1)';
+  questionText.style.color = '#fff';
+  questionText.style.animation = 'none';
+  
+  buttonRow.style.display = 'flex';
+  chooseHint.style.opacity = '0.9';
+}
+
+/* ---- Background floating hearts ---- */
+(function bgHearts() {
+  const wrap = $('bgHearts');
+  const em = ['💗','💖','❤️','✨','🌸','💕'];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span');
+    s.textContent = em[(Math.random()*em.length)|0];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (0.8 + Math.random()*1.2) + 'rem';
+    s.style.animationDuration = (10 + Math.random()*12) + 's';
+    s.style.animationDelay = (Math.random()*-20) + 's';
+    wrap.appendChild(s);
+  }
+})();
+
+/* ---- Confetti ---- */
+const canvas = $('confetti'), ctx = canvas.getContext('2d');
+let particles = [], W, H;
+function resize() {
+  W = canvas.width = innerWidth * devicePixelRatio;
+  H = canvas.height = innerHeight * devicePixelRatio;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+}
+addEventListener('resize', resize); resize();
+
+const COLORS = ['#ff4d8d','#ffd166','#c8b6ff','#7bf1a8','#ff8fab','#f5a623','#ffffff','#e91e63'];
+function burst(x, y, count = 60, power = 1) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = (Math.random()*7 + 2) * power * devicePixelRatio;
+    particles.push({
+      x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 5*devicePixelRatio,
+      size: (Math.random()*6 + 2) * devicePixelRatio,
+      color: COLORS[(Math.random()*COLORS.length)|0],
+      rot: Math.random()*Math.PI*2, vr: (Math.random()-.5)*.3,
+      life: 1, gravity: .3*devicePixelRatio
+    });
+  }
+}
+function loop() {
+  ctx.clearRect(0,0,W,H);
+  for (let i = particles.length-1; i >= 0; i--) {
+    const p = particles[i];
+    p.vy += p.gravity; p.vx *= .99;
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .008;
+    if (p.life <= 0 || p.y > H + 50) { particles.splice(i,1); continue; }
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.globalAlpha = Math.min(1, p.life*1.5);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*.6);
+    ctx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* ---- SCENE 2 buttons logic ---- */
+$('btnNo').addEventListener('click', () => {
+  burst(innerWidth*devicePixelRatio/2, innerHeight*devicePixelRatio/2, 120, 1.4);
+  setTimeout(() => next(3, 'short'), 400); 
+});
+
+$('btnYes').addEventListener('click', () => {
+  const questionText = $('questionText');
+  const buttonRow = $('buttonRow');
+  const chooseHint = $('chooseHint');
+
+  buttonRow.style.display = 'none';
+  chooseHint.style.opacity = '0';
+  
+  questionText.style.transform = 'scale(1.2)';
+  questionText.innerHTML = 'omg sorry sorry 🥺';
+  questionText.style.color = '#ffb3d1';
+
+  setTimeout(() => {
+    questionText.innerHTML = 'Omg sorry sorry 😭';
+    questionText.style.animation = 'shake 0.5s ease-in-out';
+  }, 900);
+
+  setTimeout(() => {
+    next(3, 'long'); 
+    setTimeout(() => {
+      resetScene2();
+    }, 1000);
+  }, 1900);
+});
+
+/* ---- BACK BUTTON Logic ---- */
+$('backBtn').addEventListener('click', () => {
+  // Hide everything in Scene 3
+  $('noteIntro').classList.add('hidden');
+  $('noteIntro').style.opacity = '1';
+  
+  $('noteCardShort').classList.add('hidden');
+  $('noteCardShort').classList.remove('show');
+  
+  $('noteCardLong').classList.add('hidden');
+  $('noteCardLong').classList.remove('show');
+
+  // Reset Scene 2 just in case she clicked "Yes"
+  resetScene2();
+
+  // Go back to options (Scene 2)
+  next(2);
+});
+
+/* ---- Reveal Long Note ---- */
+$('readNoteBtn').addEventListener('click', () => {
+  const intro = $('noteIntro');
+  intro.style.transition = 'opacity .4s';
+  intro.style.opacity = '0';
+  
+  setTimeout(() => {
+    intro.classList.add('hidden');
+    const card = $('noteCardLong');
+    card.classList.remove('hidden');
+    void card.offsetHeight;
+    card.classList.add('show');
+    burst(innerWidth*devicePixelRatio/2, innerHeight*devicePixelRatio/3, 70, 1);
+  }, 350);
+});
+</script>
+</body>
+</html>
